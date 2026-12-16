@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    # The agent's own fix branches are checked through their pull request instead.
+    branches-ignore:
+      - "ci-fix/**"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies (exactly as locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Test
+        # -v prints every test name; --tb=short keeps tracebacks readable for the agent's log parser
+        run: uv run pytest -v --tb=short

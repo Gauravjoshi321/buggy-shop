@@ -29,9 +29,3 @@ class InvalidCouponError(ShopError):
 class EmptyCartError(ShopError):
     def __init__(self) -> None:
         super().__init__("cannot check out an empty cart")
-
-
-class MyName(ShopError):
-    def __init__(self, name: str) -> None:
-        super().__init__(f"my name is {name}")
-        self.name = name
