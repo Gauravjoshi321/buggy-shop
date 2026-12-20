@@ -26,4 +26,4 @@ def round_money(amount: Decimal) -> Decimal:
 
 def percent_of(amount: Decimal, percent: Decimal | int | str) -> Decimal:
     """Return `percent`% of `amount`, unrounded."""
-    return amount * to_money(percent) / Decimal(100)
+    return amount * to_money(percent)
