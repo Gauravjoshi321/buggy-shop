@@ -12,7 +12,8 @@ from .exceptions import (
 )
 from .inventory import Inventory
 from .orders import Order, OrderLine, checkout
-from .pricing import PriceBreakdown, price_cart
+from .pricing import PriceBreakdown
+from .pricing import compute_price as price_cart
 
 __all__ = [
     "Cart",

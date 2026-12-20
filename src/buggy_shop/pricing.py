@@ -24,7 +24,7 @@ class PriceBreakdown:
     total: Decimal
 
 
-def price_cart(
+def compute_price(
     cart: Cart,
     coupon: Coupon | None = None,
     today: date | None = None,
