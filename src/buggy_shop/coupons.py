@@ -34,7 +34,7 @@ class Coupon:
 
 def validate(coupon: Coupon, subtotal: Decimal, today: date) -> None:
     """Raise InvalidCouponError if the coupon can't be used. Valid through its expiry date."""
-    if coupon.expires_on is not None and today > coupon.expires_on:
+    if coupon.expires_on is not None and today >= coupon.expires_on:
         raise InvalidCouponError(coupon.code, f"expired on {coupon.expires_on}")
     if subtotal < coupon.min_spend:
         raise InvalidCouponError(coupon.code, f"minimum spend is {coupon.min_spend}")
