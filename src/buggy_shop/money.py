@@ -4,7 +4,7 @@ Amounts are always Decimal, never float: 0.1 + 0.2 != 0.3 in floating point.
 Intermediate values keep full precision; round only when producing a final figure.
 """
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_EVEN, Decimal
 
 CENT = Decimal("0.01")
 ZERO = Decimal("0.00")
@@ -21,7 +21,7 @@ def to_money(value: Decimal | int | str) -> Decimal:
 
 def round_money(amount: Decimal) -> Decimal:
     """Round to 2 decimal places, halves rounding up (1.845 -> 1.85)."""
-    return amount.quantize(CENT, rounding=ROUND_HALF_UP)
+    return amount.quantize(CENT, rounding=ROUND_HALF_EVEN)
 
 
 def percent_of(amount: Decimal, percent: Decimal | int | str) -> Decimal:
