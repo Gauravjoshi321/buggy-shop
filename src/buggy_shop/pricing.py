@@ -39,7 +39,7 @@ def price_cart(
         discount = round_money(discount_for(coupon, subtotal, today))
 
     taxable = subtotal - discount
-    tax = round_money(percent_of(taxable, tax_rate))
+    tax = round_money(percent_of(subtotal, tax_rate))
     total = taxable + tax
 
     return PriceBreakdown(
