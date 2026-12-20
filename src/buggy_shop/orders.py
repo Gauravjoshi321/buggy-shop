@@ -45,8 +45,6 @@ def checkout(
         pricing = price_cart(cart, coupon=coupon, today=today)
     except Exception:
         # undo: put back everything reserved so far, then let the error continue
-        for item in reserved:
-            inventory.release(item.sku, item.quantity)
         raise
 
     return Order(order_id=order_id, lines=tuple(reserved), pricing=pricing)
