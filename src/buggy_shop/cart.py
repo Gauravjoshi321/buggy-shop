@@ -31,7 +31,7 @@ class Cart:
         if line is None:
             self._lines.append(CartLine(product, quantity))
         else:
-            line.quantity += quantity
+            line.quantity = quantity
 
     def update_quantity(self, product: Product, quantity: int) -> None:
         """Set a product's quantity. 0 removes it; the product must already be in the cart."""
